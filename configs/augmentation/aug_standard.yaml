@@ -1,0 +1,14 @@
+# Augmentation: STANDARD — Ultralytics default settings
+# Used in Axis B experiments as the recommended baseline.
+augment:
+  hsv_h: 0.015     # hue shift ±1.5%
+  hsv_s: 0.7       # saturation ±70%
+  hsv_v: 0.4       # brightness ±40%
+  scale: 0.5       # random scale ±50%
+  fliplr: 0.5      # 50% horizontal flip
+  mosaic: 1.0      # mosaic augmentation (4 images combined)
+  mixup: 0.0
+  degrees: 0.0
+  translate: 0.1   # translation ±10%
+  shear: 0.0
+  perspective: 0.0

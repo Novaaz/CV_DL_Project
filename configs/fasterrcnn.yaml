@@ -1,0 +1,52 @@
+# Faster R-CNN config — Axis A: Architecture comparison
+# Fixed 2026-06-22:
+#   - num_classes: 7 (6 hold types + background)
+#   - epochs: 50 (was 12 via early stop; milestones at 30/40 need >40 epochs)
+#   - warmup_epochs: 3 (was 0; SGD needs warmup to avoid loss spike)
+#   - patience: 15 (was 10; FRCNN converges slowly)
+#   - lr_milestones: [30, 40] (was [35, 45]; reachable within 50 epochs)
+experiment: "exp1_fasterrcnn"
+
+model_type: "fasterrcnn"
+backbone: "resnet50"
+trainable_backbone_layers: 3
+num_classes: 7
+
+# Dataset
+data_yaml: "data/processed/data.yaml"
+
+# Training
+imgsz_max: 800
+epochs: 50
+batch_size: 4
+workers: 2
+
+# Optimizer (SGD standard for torchvision detection)
+optimizer: "SGD"
+lr0: 0.005
+momentum: 0.9
+weight_decay: 0.0005
+
+# LR schedule: step decay
+lr_milestones: [30, 40]
+lr_gamma: 0.1
+
+# Warmup (critical for SGD with lr0=0.005 to avoid RPN divergence)
+warmup_epochs: 3
+warmup_lr0: 0.0001
+
+# Early stopping
+patience: 15
+
+# Resume
+resume: true
+seed: 42
+
+# Augmentation (torchvision pipeline via augmentations.py)
+augment:
+  level: "standard"
+  horizontal_flip: 0.5
+
+# GPU
+device: "auto"
+amp: false

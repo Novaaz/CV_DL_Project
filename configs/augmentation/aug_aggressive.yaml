@@ -1,0 +1,14 @@
+# Augmentation: AGGRESSIVE — strong augmentations for small datasets
+# Used in Axis B to test if heavy augmentation helps with small dataset overfitting.
+augment:
+  hsv_h: 0.03      # hue shift ±3%
+  hsv_s: 1.0       # saturation ±100%
+  hsv_v: 0.6       # brightness ±60%
+  scale: 0.9       # random scale ±90%
+  fliplr: 0.5      # 50% horizontal flip
+  mosaic: 1.0      # mosaic augmentation
+  mixup: 0.2       # mixup 20% of images
+  degrees: 10.0    # rotation ±10°
+  translate: 0.2   # translation ±20%
+  shear: 5.0       # shear ±5°
+  perspective: 0.0005  # slight perspective distortion

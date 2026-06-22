@@ -1,0 +1,27 @@
+name: cv_env
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pillow
+  - matplotlib
+  - pyyaml
+  - tqdm
+  - pandas
+  - jupyter
+  - ipywidgets
+  - pip:
+      - opencv-python-headless
+      - torch
+      - torchvision
+      - ultralytics
+      - albumentations
+      - pycocotools
+      - modal
+      - roboflow
+      - seaborn
+      - scikit-learn

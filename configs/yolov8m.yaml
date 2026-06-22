@@ -1,0 +1,47 @@
+# YOLOv8m config — Axis B (scaling ablation, largest model)
+experiment: "exp2_yolov8m"
+
+model_type: "yolo"
+model_size: "m"       # medium: ~25.9M params
+pretrained: true
+
+# Dataset
+data_yaml: "data/processed/data.yaml"
+
+# Training
+imgsz: 640
+epochs: 100
+batch_size: 12       # reduced: m has more params, needs more VRAM
+workers: 2
+
+# Optimizer
+optimizer: "AdamW"
+lr0: 0.001
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3
+cos_lr: false
+
+# Resume
+dropout: 0.0
+patience: 20
+seed: 42
+resume: true
+
+# Augmentation: none (baseline for scaling experiment)
+augment:
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.0
+  scale: 0.0
+  fliplr: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  degrees: 0.0
+  translate: 0.0
+  shear: 0.0
+  perspective: 0.0
+
+# GPU
+device: "auto"
+amp: true

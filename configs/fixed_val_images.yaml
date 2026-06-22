@@ -1,0 +1,13 @@
+# Fixed validation images for qualitative comparison across all models.
+# Same 6 images, saved after prepare_local.py with seed=42.
+# Used by notebooks and evaluation scripts for side-by-side pred/GT comparison.
+split: "val"
+images:
+  - "20250522_161135_jpg.rf.ef4952dfd9d65946bbfb5c6815dfac98.jpg"
+  - "image_114_jpg.rf.562fbd835c289ce3a10de7ff0737c164.jpg"
+  - "image_169_jpg.rf.cb5afcb2ef8f09a32c80e37a2ce43f78.jpg"
+  - "image_180_jpg.rf.23ddd2994c4ae0f40b2a06059454f9c5.jpg"
+  - "image_487_jpg.rf.8defa1fd51326d1da99164e198a862ae.jpg"
+  - "image_69_jpg.rf.8ad44d79ee6e8b57bfc8db78463e5948.jpg"
+# seed used for random selection
+seed: 42

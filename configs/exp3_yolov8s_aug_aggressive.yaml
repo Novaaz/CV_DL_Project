@@ -1,0 +1,48 @@
+# YOLOv8s config — Axis B: Augmentation ablation (AGGRESSIVE)
+# Heavy augmentation to test overfitting resistance on small dataset.
+experiment: "exp3_yolov8s_aug_aggressive"
+
+model_type: "yolo"
+model_size: "s"
+pretrained: true
+
+# Dataset
+data_yaml: "data/processed/data.yaml"
+
+# Training
+imgsz: 640
+epochs: 100
+batch_size: 16
+workers: 2
+
+# Optimizer
+optimizer: "AdamW"
+lr0: 0.001
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3
+cos_lr: false
+
+# Resume
+dropout: 0.0
+patience: 20
+seed: 42
+resume: true
+
+# Augmentation: AGGRESSIVE — strong augmentations for small dataset
+augment:
+  hsv_h: 0.03      # hue shift ±3%
+  hsv_s: 1.0       # saturation ±100%
+  hsv_v: 0.6       # brightness ±60%
+  scale: 0.9       # random scale ±90%
+  fliplr: 0.5      # 50% horizontal flip
+  mosaic: 1.0      # mosaic augmentation
+  mixup: 0.2       # mixup 20% of images
+  degrees: 10.0    # rotation ±10°
+  translate: 0.2   # translation ±20%
+  shear: 5.0       # shear ±5°
+  perspective: 0.0005  # slight perspective distortion
+
+# GPU
+device: "auto"
+amp: true

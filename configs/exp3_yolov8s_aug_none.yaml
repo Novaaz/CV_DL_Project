@@ -1,0 +1,48 @@
+# YOLOv8s config — Axis B: Augmentation ablation (NONE)
+# All augmentation disabled — baseline to measure augmentation impact.
+experiment: "exp3_yolov8s_aug_none"
+
+model_type: "yolo"
+model_size: "s"
+pretrained: true
+
+# Dataset
+data_yaml: "data/processed/data.yaml"
+
+# Training
+imgsz: 640
+epochs: 100
+batch_size: 16
+workers: 2
+
+# Optimizer
+optimizer: "AdamW"
+lr0: 0.001
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 3
+cos_lr: false
+
+# Resume
+dropout: 0.0
+patience: 20
+seed: 42
+resume: true
+
+# Augmentation: NONE — all disabled
+augment:
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.0
+  scale: 0.0
+  fliplr: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  degrees: 0.0
+  translate: 0.0
+  shear: 0.0
+  perspective: 0.0
+
+# GPU
+device: "auto"
+amp: true
